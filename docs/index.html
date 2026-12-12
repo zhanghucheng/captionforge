@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaptionForge — Zero-Watermark Short-Form Kinetic Caption Studio ($19 Once)</title>
+  <meta name="description" content="Style, sync, and burn viral active-word captions onto 9:16 TikTok/Reels/Shorts 100% locally in your browser. Zero watermarks, zero cloud uploads, $19 one-time." />
+  <link rel="canonical" href="https://captions.meloza.app/" />
+  <meta property="og:title" content="CaptionForge — Zero-Watermark Short-Form Kinetic Caption Studio ($19 Once)" />
+  <meta property="og:description" content="Ditch CapCut Pro ($19.99/mo) &amp; VEED watermarks. Burn viral active-word captions &amp; export SRT/VTT/ASS locally in browser." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    
+    <header class="site-hdr">
+      <a class="brand" href="./index.html">Caption<span>Forge</span> <span class="brand-tag">Zero Watermark · Local</span></a>
+      <nav class="nav-links"><a href="#tool">Live Studio</a><a href="#why">Why $19 Once?</a><a href="#pricing" class="cta-sm">Get Lifetime Pro ($19)</a></nav>
+    </header>
+    
+        <section class="hero">
+          <div class="eyebrow">Built from r/VideoEditing &amp; CapCut Pro paywall complaints · Zero subscription</div>
+          <h1>Stop Paying $20/mo to CapCut Pro or VEED Just for Clean Short-Form Captions.</h1>
+          <p class="lead">
+            Drop a vertical clip + <code>.srt</code>/<code>.vtt</code> (or paste a plain script for instant auto-timing) → preview
+            <strong>active-word viral kinetic captions</strong> at 30fps → export <strong>watermark-free burned video</strong>,
+            clean <code>.srt</code>, <code>.vtt</code>, and Premiere/DaVinci/FFmpeg <code>.ass</code> — <strong>100% locally in your browser</strong>.
+          </p>
+          <div class="trust-strip">
+            <span>✓ 0 KB uploaded (videos never touch a cloud server)</span>
+            <span>✓ 4 viral caption presets (Hormozi Pop, Glass, Highlighter, Doc)</span>
+            <span>✓ 1-click timing shifter (±0.25s sync fix)</span>
+            <span>✓ $19 once — zero watermarks, zero monthly credits</span>
+          </div>
+          
+        <div class="video-showcase">
+          <video autoplay muted loop playsinline controls poster="./assets/demo-poster.jpg">
+            <source src="./assets/captionforge-demo-16x9.mp4" type="video/mp4" />
+          </video>
+        </div>
+        </section>
+
+    <section class="tool-shell" id="tool">
+      <div class="tool-topbar">
+        <span class="pro-badge" id="cf-pro-badge">Loading...</span>
+        <span class="privacy-pill">🔒 0 KB Uploaded · Instant 30fps Local Canvas</span>
+      </div>
+
+      <div class="cf-status" id="cf-status">Live 9:16 kinetic preview running — edit captions, switch viral presets, or load your own MP4/SRT locally!</div>
+
+      <div class="studio-grid">
+        <div class="phone-stage">
+          <canvas id="cf-canvas" width="420" height="746"></canvas>
+          <div class="player-bar">
+            <input type="range" id="cf-scrubber" min="0" max="18" step="0.1" value="0.4" />
+            <div class="player-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="cf-btn-play">⏸ Pause Preview</button>
+              <span id="cf-time-label">0.4s / 18.0s</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="controls-bar">
+            <div class="ctrl">
+              <label for="cf-preset">Viral Caption Preset</label>
+              <select id="cf-preset">
+                <option value="hormozi">Hormozi Bold Pop (Free Preview)</option>
+                <option value="glass">Minimalist Glass Pill (Pro)</option>
+                <option value="highlighter">Creator Yellow Highlighter (Pro)</option>
+                <option value="doc">Documentary Clean (Pro)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label for="cf-pos-y">Vertical Safe-Zone Position</label>
+              <input id="cf-pos-y" type="range" min="38" max="82" value="68" />
+            </div>
+          </div>
+
+          <div class="editor-hdr">
+            <span>SRT / VTT TIMECODES — OR PASTE PLAIN SCRIPT (AUTO-TIMED)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="file" id="cf-video-input" accept="video/mp4,video/webm,video/quicktime" hidden />
+              <input type="file" id="cf-srt-file" accept=".srt,.vtt,.txt" hidden />
+              <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('cf-video-input').click();">🎬 Load Local Video</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('cf-srt-file').click();">📂 Load .SRT/.VTT</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cf-shift-minus">⏪ -0.25s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cf-shift-plus">⏩ +0.25s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cf-btn-sample">✨ Sample</button>
+            </div>
+          </div>
+
+          <textarea id="cf-srt-input" class="srt-area" spellcheck="false"></textarea>
+
+          <div class="export-bar">
+            <button type="button" class="btn btn-ghost" id="cf-btn-srt">⬇ Export .SRT (Free)</button>
+            <button type="button" class="btn btn-ghost" id="cf-btn-vtt">⬇ Export .VTT (Free)</button>
+            <button type="button" class="btn btn-ghost" id="cf-btn-ass">🎨 Export Styled .ASS · Pro</button>
+            <button type="button" class="btn btn-primary" id="cf-btn-burn">🎬 Burn Watermark-Free Video · Pro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+        <section class="section" id="why">
+          <h2>Why Short-Form Creators Are Escaping Caption Subscriptions</h2>
+          <p class="sub">CapCut moved captions behind a $19.99/mo Pro paywall. VEED slaps giant watermarks on free exports. OpusClip burns through monthly minute credits by week two.</p>
+          <div class="compare-grid">
+            <div class="card">
+              <h3>🔒 CapCut Pro ($19.99/mo)</h3>
+              <ul>
+                <li>Paywalled basic auto-captions &amp; styling behind recurring fees</li>
+                <li>Heavy desktop bloat &amp; shifting cloud terms of service</li>
+                <li>$240/year forever just to style 30-second vertical clips</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>💧 VEED / Submagic ($19–$24/mo)</h3>
+              <ul>
+                <li>Forces slow video uploads to cloud servers before editing</li>
+                <li>Watermarked free exports &amp; strict monthly credit caps</li>
+                <li>Lose access to your styling workflow the moment you cancel</li>
+              </ul>
+            </div>
+            <div class="card" style="border-color:#facc15;background:#161d2f;">
+              <h3>⚡ CaptionForge Local Studio ($19 Once)</h3>
+              <ul>
+                <li><strong>100% browser-local rendering</strong> — instant preview, zero cloud queue</li>
+                <li><strong>Zero watermarks</strong> on burned video, SRT, VTT &amp; styled ASS</li>
+                <li><strong>Plain-text auto-chunking</strong> splits scripts into punchy 4–5 word viral lines</li>
+                <li><strong>Keep the offline HTML5 studio forever</strong> — pay $19 once, save $220+/yr</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pricing">
+          <div class="pricing-box">
+            <div class="pricing-top">
+              <div>
+                <div style="color:#34d399;font-weight:800;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;">Founding Creator Lifetime Pass</div>
+                <h2 style="text-align:left;margin:4px 0 0;color:#fff;">CaptionForge Pro + Offline Studio</h2>
+              </div>
+              <div class="price-tag">$19 <small>USD once · no credits or watermarks</small></div>
+            </div>
+            <ul>
+              <li>✓ Zero-watermark local video burn (.webm) directly in browser</li>
+              <li>✓ All 4 viral active-word presets (Hormozi, Glass, Highlighter, Doc)</li>
+              <li>✓ Styled .ASS export for DaVinci Resolve, Premiere &amp; FFmpeg</li>
+              <li>✓ Unlimited SRT / VTT / auto-timed script editing &amp; ±0.25s sync shift</li>
+              <li>✓ 0 KB uploaded — works offline on Mac, Windows &amp; Linux</li>
+              <li>✓ Instant download: Standalone Offline HTML5 Studio (.zip)</li>
+            </ul>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_mrrBCHMDHAGeI0IhqloOi" target="_blank" rel="noopener">
+              Get CaptionForge Pro Lifetime ($19 One-Time) →
+            </a>
+            <div class="guarantee">Instant automated download after Creem checkout · 14-day no-questions-asked refund guarantee · support@meloza.app</div>
+          </div>
+        </section>
+    
+    <footer class="site-ftr">
+      <div>© 2026 CaptionForge by Meloza · Built for creators tired of CapCut Pro $19.99/mo &amp; VEED watermark traps.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refunds</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </footer>
+  </div>
+  <script src="./assets/captionforge.js"></script>
+  <script data-meloza-analytics="captions">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='captions',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
